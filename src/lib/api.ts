@@ -150,6 +150,16 @@ export const api = {
       }
     ),
 
+  updateQuestion: (token: string, question: Question) =>
+    requestJson<{ question: Question }>(
+      `/api/teacher/questions/${encodeURIComponent(question.id)}`,
+      {
+        method: 'PUT',
+        token,
+        body: { question },
+      }
+    ),
+
   deleteQuestion: (token: string, questionId: string) =>
     requestJson<{ deletedId: string }>(
       `/api/teacher/questions/${encodeURIComponent(questionId)}`,

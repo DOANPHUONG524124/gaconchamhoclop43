@@ -880,6 +880,52 @@ export function createApiApp(): express.Express {
     })
   );
 
+  // Sửa nội dung một câu hỏi (giữ nguyên mã câu, bài học, thứ tự và dạng câu hỏi)
+  app.put(
+    '/api/teacher/questions/:questionId',
+    requireTeacher,
+    asyncHandler(async (req, res) => {
+      const db = await loadDatabase();
+      const questionId = cleanText(req.params.questionId, 60);
+      const idx = db.questions.findIndex((q) => q.id === questionId);
+      if (idx === -1) {
+        res.status(404).json({ error: 'Không tìm thấy câu hỏi.' });
+        return;
+      }
+
+      const existing = db.questions[idx];
+      const incoming =
+        req.body?.question && typeof req.body.question === 'object'
+          ? (req.body.question as Record<string, unknown>)
+          : (req.body as Record<string, unknown>);
+
+      // Dùng lại bộ lọc dữ liệu chuẩn của phần nhập Word để đảm bảo dữ liệu hợp lệ.
+      const [clean] = sanitizeImportedQuestions(
+        [{ ...incoming, type: existing.type }],
+        existing.lessonId,
+        existing.order
+      );
+      if (!clean) {
+        res.status(400).json({
+          error:
+            'Câu hỏi chưa hợp lệ. Thầy/cô hãy kiểm tra lại nội dung đề bài, các phương án và đáp án đúng.',
+        });
+        return;
+      }
+
+      const updated: Question = {
+        ...clean,
+        id: existing.id,
+        lessonId: existing.lessonId,
+        order: existing.order,
+        isCustom: existing.isCustom,
+      };
+      db.questions[idx] = updated;
+      await saveDatabase(db);
+      res.json({ question: updated });
+    })
+  );
+
   app.delete(
     '/api/teacher/questions/:questionId',
     requireTeacher,

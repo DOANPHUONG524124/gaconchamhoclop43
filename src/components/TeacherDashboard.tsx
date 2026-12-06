@@ -10,6 +10,7 @@ import {
   KeyRound,
   Lock,
   LockOpen,
+  Pencil,
   PlusCircle,
   RefreshCw,
   Search,
@@ -37,6 +38,7 @@ import type {
   TeacherStudentReport,
 } from '../shared/types';
 import { TeacherCertificateModal } from './TeacherCertificateModal';
+import { TeacherQuestionEditor } from './TeacherQuestionEditor';
 import { TeacherQuestionForm } from './TeacherQuestionForm';
 import { TeacherWordImportModal } from './TeacherWordImportModal';
 
@@ -78,6 +80,8 @@ export function TeacherDashboard({
   const [loadingQuestions, setLoadingQuestions] = useState(false);
   const [wordImportLesson, setWordImportLesson] = useState<LessonSummary | null>(null);
   const [wordImportNotice, setWordImportNotice] = useState<string | null>(null);
+  const [editingQuestion, setEditingQuestion] = useState<Question | null>(null);
+  const [questionNotice, setQuestionNotice] = useState<string | null>(null);
 
   // Students Report & Accounts state
   const [students, setStudents] = useState<TeacherStudentReport[]>([]);
@@ -152,7 +156,17 @@ export function TeacherDashboard({
     await onRefreshLessons();
   }
 
+  async function handleUpdateQuestion(updated: Question) {
+    await api.updateQuestion(token, updated);
+    await loadQuestionsForLesson(selectedLessonId);
+    await onRefreshLessons();
+    setQuestionNotice(`Đã lưu chỉnh sửa Câu ${updated.order}.`);
+  }
+
   async function handleDeleteQuestion(questionId: string) {
+    if (!window.confirm('Thầy/cô chắc chắn muốn xóa câu hỏi này? Thao tác không thể hoàn tác.')) {
+      return;
+    }
     await api.deleteQuestion(token, questionId);
     await loadQuestionsForLesson(selectedLessonId);
     await onRefreshLessons();
@@ -537,6 +551,26 @@ export function TeacherDashboard({
               Danh sách câu hỏi hiện có ({filteredQuestions.length} câu)
             </h3>
 
+            {questionNotice && (
+              <div
+                role="status"
+                className="mb-4 p-3.5 rounded-2xl bg-[#ECFDF5] border-2 border-[#86EFAC] text-[#065F46] text-sm font-extrabold flex items-center justify-between gap-3"
+              >
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 shrink-0" />
+                  {questionNotice}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setQuestionNotice(null)}
+                  aria-label="Đóng thông báo"
+                  className="p-1 rounded-lg hover:bg-[#D1FAE5]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
             {loadingQuestions ? (
               <div className="clay-surface rounded-2xl p-6 text-center font-bold text-[#475569]">
                 Đang tải câu hỏi...
@@ -568,14 +602,28 @@ export function TeacherDashboard({
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteQuestion(q.id)}
-                      aria-label={`Xóa câu hỏi số ${q.order}`}
-                      className="p-2.5 rounded-xl bg-[#FFF1F2] border-2 border-[#FDA4AF] text-[#E11D48] hover:bg-[#FFE4E6] shrink-0"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuestionNotice(null);
+                          setEditingQuestion(q);
+                        }}
+                        aria-label={`Sửa câu hỏi số ${q.order}`}
+                        className="px-3 py-2.5 rounded-xl bg-[#F0F9FF] border-2 border-[#7DD3FC] text-[#0369A1] hover:bg-[#E0F2FE] inline-flex items-center gap-1.5 text-sm font-extrabold"
+                      >
+                        <Pencil className="w-4 h-4" />
+                        <span>Sửa</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteQuestion(q.id)}
+                        aria-label={`Xóa câu hỏi số ${q.order}`}
+                        className="p-2.5 rounded-xl bg-[#FFF1F2] border-2 border-[#FDA4AF] text-[#E11D48] hover:bg-[#FFE4E6]"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -1103,6 +1151,15 @@ export function TeacherDashboard({
               await loadQuestionsForLesson(targetLesson.id);
             }
           }}
+        />
+      )}
+
+      {editingQuestion && (
+        <TeacherQuestionEditor
+          key={editingQuestion.id}
+          question={editingQuestion}
+          onSave={handleUpdateQuestion}
+          onClose={() => setEditingQuestion(null)}
         />
       )}
     </main>
