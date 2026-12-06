@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { INITIAL_LESSONS } from './curriculum';
-import { evaluateQuestionAnswer } from './grading';
+import { INITIAL_LESSONS } from './curriculum.js';
+import { evaluateQuestionAnswer } from './grading.js';
 import {
   htmlToStructuredWordText,
   parseWordTextToLessonPackages,
-} from './wordQuestionParser';
+} from './wordQuestionParser.js';
 import {
   buildSampleWordTemplateDocx,
   convertUploadedWordToLessonPackages,
   sanitizeImportedQuestions,
-} from '../../server/wordImporter';
+} from '../../server/wordImporter.js';
 
 test('parseWordTextToLessonPackages parses all 6 Lesson 1 question types across 3 levels', () => {
   const sampleText = `

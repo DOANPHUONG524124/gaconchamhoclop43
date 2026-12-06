@@ -6,7 +6,7 @@ import type {
   QuestionOption,
   QuestionType,
   QuizLevel,
-} from './types';
+} from './types.js';
 
 export interface WordImportSummary {
   totalQuestions: number;

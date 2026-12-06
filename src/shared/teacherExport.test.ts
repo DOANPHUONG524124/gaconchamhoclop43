@@ -8,8 +8,8 @@ import {
   buildStudentsSummaryCsv,
   escapeCsvCell,
   formatFileSlug,
-} from './teacherExport';
-import type { AttemptRecord, TeacherStudentReport } from './types';
+} from './teacherExport.js';
+import type { AttemptRecord, TeacherStudentReport } from './types.js';
 
 function makeAttempt(overrides: Partial<AttemptRecord> = {}): AttemptRecord {
   return {

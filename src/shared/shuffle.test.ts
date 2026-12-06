@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { INITIAL_QUESTIONS } from './curriculum';
-import { evaluateQuestionAnswer } from './grading';
-import { prepareRandomizedLevelQuestions } from './shuffle';
+import { INITIAL_QUESTIONS } from './curriculum.js';
+import { evaluateQuestionAnswer } from './grading.js';
+import { prepareRandomizedLevelQuestions } from './shuffle.js';
 
 test('Shuffling preserves all questions and remaps single/multi choice correct keys accurately', () => {
   const level1 = INITIAL_QUESTIONS.filter((q) => q.lessonId === 'lesson-01' && q.level === 1);

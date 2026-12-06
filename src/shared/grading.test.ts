@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { INITIAL_LESSONS, INITIAL_QUESTIONS } from './curriculum';
+import { INITIAL_LESSONS, INITIAL_QUESTIONS } from './curriculum.js';
 import {
   calculateLevelSummary,
   canRetryQuestion,
   evaluateQuestionAnswer,
-} from './grading';
+} from './grading.js';
 
 test('Curriculum has 16 Semester 1 lessons, 14 Semester 2 lessons, and only Lesson 1 unlocked by default', () => {
   const sem1 = INITIAL_LESSONS.filter((l) => l.semester === 1);

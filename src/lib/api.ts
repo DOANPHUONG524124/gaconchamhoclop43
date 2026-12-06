@@ -61,7 +61,9 @@ async function requestJson<T>(
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
     throw new ApiError(
-      typeof data.error === 'string' ? data.error : 'Có lỗi xảy ra, vui lòng thử lại.',
+      typeof data.error === 'string'
+        ? data.error
+        : `Máy chủ chưa phản hồi đúng (mã lỗi ${res.status}). Cô/thầy vui lòng kiểm tra Logs trên Vercel.`,
       res.status
     );
   }

@@ -1,4 +1,4 @@
-import type { AttemptRecord, TeacherStudentReport } from './types';
+import type { AttemptRecord, TeacherStudentReport } from './types.js';
 
 export type AwardTier = 'gold' | 'silver' | 'encouragement';
 

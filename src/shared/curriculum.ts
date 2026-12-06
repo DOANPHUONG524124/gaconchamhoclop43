@@ -1,4 +1,4 @@
-import type { Lesson, LevelMetadata, Question } from './types';
+import type { Lesson, LevelMetadata, Question } from './types.js';
 
 export const LEVEL_METADATA: Record<1 | 2 | 3, LevelMetadata> = {
   1: {

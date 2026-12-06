@@ -2,8 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
-import { createApiApp } from './server/app';
-import { getStorageMode, loadDatabase } from './server/store';
+import { createApiApp } from './server/app.js';
+import { getStorageMode, loadDatabase } from './server/store.js';
 
 async function startServer(): Promise<void> {
   const app = createApiApp();

@@ -13,25 +13,25 @@ import {
   isSessionSecretStable,
   verifyPassword,
   verifySessionToken,
-} from './auth';
-import { normalizeStudentCode } from './officialRoster';
+} from './auth.js';
+import { normalizeStudentCode } from './officialRoster.js';
 import {
   getStorageMode,
   loadDatabase,
   saveDatabase,
   type DatabaseState,
-} from './store';
+} from './store.js';
 import {
   buildSampleWordTemplateDocx,
   convertUploadedWordToLessonPackages,
   sanitizeImportedQuestions,
-} from './wordImporter';
-import { calculateLevelSummary } from '../src/shared/grading';
+} from './wordImporter.js';
+import { calculateLevelSummary } from '../src/shared/grading.js';
 import {
   buildStudentAttemptsCsv,
   buildStudentsSummaryCsv,
   formatIsoDateStamp,
-} from '../src/shared/teacherExport';
+} from '../src/shared/teacherExport.js';
 import type {
   AttemptRecord,
   AuthUser,
@@ -40,7 +40,7 @@ import type {
   QuestionResponseRecord,
   QuizLevel,
   TeacherStudentReport,
-} from '../src/shared/types';
+} from '../src/shared/types.js';
 
 export interface AuthedRequest extends Request {
   authUser?: AuthUser;

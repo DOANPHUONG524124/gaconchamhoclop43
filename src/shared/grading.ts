@@ -3,7 +3,7 @@ import type {
   Question,
   QuestionResponseRecord,
   StudentAnswerPayload,
-} from './types';
+} from './types.js';
 
 /**
  * Normalizes Vietnamese text for forgiving comparisons (lowercases, collapses spaces, trims punctuation).

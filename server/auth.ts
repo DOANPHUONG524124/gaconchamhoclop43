@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { AuthRole, AuthUser } from '../src/shared/types';
+import type { AuthRole, AuthUser } from '../src/shared/types.js';
 
 function resolveSessionSecret(): { secret: string; stable: boolean } {
   const explicit = process.env.SESSION_SECRET?.trim();

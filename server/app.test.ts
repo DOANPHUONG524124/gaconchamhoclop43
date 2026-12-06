@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import vercelHandler from '../api/index';
-import { createApiApp } from './app';
-import { getStorageMode } from './store';
+import vercelHandler from '../api/index.js';
+import { createApiApp } from './app.js';
+import { getStorageMode } from './store.js';
 
 test('getStorageMode detects local-file, ephemeral-tmp on Vercel, and redis when KV env vars exist', () => {
   const prevVercel = process.env.VERCEL;

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hashPassword, verifyPassword } from './auth';
+import { hashPassword, verifyPassword } from './auth.js';
 import {
   normalizeStudentCode,
   OFFICIAL_STUDENTS_ROSTER,
-} from './officialRoster';
+} from './officialRoster.js';
 
 test('Official roster contains exactly 38 unique students HS01 through HS38', () => {
   assert.equal(OFFICIAL_STUDENTS_ROSTER.length, 38);

@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { INITIAL_LESSONS, INITIAL_QUESTIONS } from '../src/shared/curriculum';
-import type { AttemptRecord, Lesson, Question } from '../src/shared/types';
-import { hashPassword } from './auth';
-import { OFFICIAL_ROSTER_VERSION, OFFICIAL_STUDENTS_ROSTER } from './officialRoster';
+import { INITIAL_LESSONS, INITIAL_QUESTIONS } from '../src/shared/curriculum.js';
+import type { AttemptRecord, Lesson, Question } from '../src/shared/types.js';
+import { hashPassword } from './auth.js';
+import { OFFICIAL_ROSTER_VERSION, OFFICIAL_STUDENTS_ROSTER } from './officialRoster.js';
 
 export interface StoredStudent {
   id: string;

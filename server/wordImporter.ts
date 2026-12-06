@@ -7,8 +7,8 @@ import {
   parseWordTextToLessonPackages,
   summarizeParsedQuestions,
   type WordImportSummary,
-} from '../src/shared/wordQuestionParser';
-import type { Lesson, Question, QuestionType, QuizLevel } from '../src/shared/types';
+} from '../src/shared/wordQuestionParser.js';
+import type { Lesson, Question, QuestionType, QuizLevel } from '../src/shared/types.js';
 
 export interface WordPreviewResponse {
   questions: Question[];
