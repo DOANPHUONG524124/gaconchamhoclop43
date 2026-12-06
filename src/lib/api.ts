@@ -63,7 +63,9 @@ async function requestJson<T>(
     throw new ApiError(
       typeof data.error === 'string'
         ? data.error
-        : `Máy chủ chưa phản hồi đúng (mã lỗi ${res.status}). Cô/thầy vui lòng kiểm tra Logs trên Vercel.`,
+        : res.status === 413
+          ? 'File quá lớn so với giới hạn của máy chủ (khoảng 3MB). Hãy xóa bớt hoặc nén ảnh trong file Word rồi thử lại.'
+          : `Máy chủ chưa phản hồi đúng (mã lỗi ${res.status}). Cô/thầy vui lòng kiểm tra Logs trên Vercel.`,
       res.status
     );
   }

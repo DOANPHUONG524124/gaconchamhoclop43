@@ -49,6 +49,8 @@ const LEVEL_STYLES: Record<QuizLevel, { title: string; box: string; text: string
   },
 };
 
+const MAX_WORD_FILE_BYTES = 3 * 1024 * 1024;
+
 function readFileAsBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -113,6 +115,21 @@ export function TeacherWordImportModal({
 
     setErrorMsg(null);
     setSelectedFileName(file.name);
+
+    // Vercel chỉ nhận request tối đa ~4,5MB; file gửi dạng base64 nặng hơn ~33%,
+    // nên file Word thực tế cần nhỏ hơn khoảng 3MB.
+    if (file.size > MAX_WORD_FILE_BYTES) {
+      setPreview(null);
+      setEditableQuestions([]);
+      setErrorMsg(
+        `File "${file.name}" nặng ${(file.size / 1024 / 1024).toFixed(1)}MB, vượt giới hạn 3MB. ` +
+          'Thầy/cô hãy xóa bớt hình ảnh trong file Word, hoặc nén ảnh (Word: bấm vào ảnh → Định dạng ảnh → Nén ảnh), rồi chọn lại. ' +
+          'File chỉ có chữ thường chỉ nặng vài chục KB. Cũng có thể chia thành nhiều file nhỏ và tải từng file.'
+      );
+      e.target.value = '';
+      return;
+    }
+
     setParsing(true);
     setPreview(null);
     setEditableQuestions([]);

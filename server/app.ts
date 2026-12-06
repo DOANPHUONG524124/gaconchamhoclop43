@@ -812,8 +812,8 @@ export function createApiApp(): express.Express {
 
       const cleanBase64 = fileBase64.includes(',') ? fileBase64.split(',').pop() ?? '' : fileBase64;
       const buffer = Buffer.from(cleanBase64, 'base64');
-      if (buffer.length === 0 || buffer.length > 8 * 1024 * 1024) {
-        res.status(400).json({ error: 'Dung lượng file không hợp lệ (tối đa 8MB).' });
+      if (buffer.length === 0 || buffer.length > 4 * 1024 * 1024) {
+        res.status(400).json({ error: 'Dung lượng file không hợp lệ (tối đa khoảng 3MB).' });
         return;
       }
 
