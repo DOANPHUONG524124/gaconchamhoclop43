@@ -1,0 +1,6 @@
+{
+  "name": "Gà Con Chăm Chỉ",
+  "description": "Ứng dụng ôn luyện môn Khoa học lớp 4 giao diện 3D tươi sáng đáng yêu, chia Học kì I và Học kì II, 3 cấp độ chinh phục và cổng quản lý giáo viên.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
