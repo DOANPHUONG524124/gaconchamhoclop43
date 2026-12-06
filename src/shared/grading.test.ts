@@ -153,3 +153,43 @@ test('Level summary calculates stars, Circular 27 rating, and first/second try c
   assert.equal(summary.stars, 3);
   assert.equal(summary.rating, 'Hoàn thành tốt');
 });
+
+test('Lesson 3 has 20 questions following Thông tư 27 10-point breakdown (3.5 - 3.5 - 3.0)', () => {
+  const l3 = INITIAL_QUESTIONS.filter((q) => q.lessonId === 'lesson-03');
+  assert.equal(l3.length, 20);
+
+  const sumByLevel = (lvl: 1 | 2 | 3) =>
+    Math.round(
+      l3.filter((q) => q.level === lvl).reduce((acc, q) => acc + q.points, 0) * 100
+    ) / 100;
+
+  assert.equal(sumByLevel(1), 3.5);
+  assert.equal(sumByLevel(2), 3.5);
+  assert.equal(sumByLevel(3), 3.0);
+
+  const q6 = l3.find((q) => q.id === 'l3-q6')!;
+  const q6Res = evaluateQuestionAnswer(q6, {
+    type: 'fill_wordbank',
+    blankValues: {
+      l3b1: 'mùi hôi',
+      l3b2: 'nước thải',
+      l3b3: 'vi khuẩn',
+      l3b4: 'lọc nước',
+      l3b5: 'đun sôi',
+      l3b6: 'tiết kiệm',
+    },
+  });
+  assert.equal(q6Res.isCorrect, true);
+  assert.equal(q6Res.earnedPoints, 0.6);
+
+  const q18 = l3.find((q) => q.id === 'l3-q18')!;
+  const q18Res = evaluateQuestionAnswer(q18, {
+    type: 'essay',
+    partResponses: {
+      l3p18a: 'Sỏi và cát giữ lại cặn bẩn không tan, còn than hoạt tính khử mùi và hấp thụ chất độc.',
+      l3p18b: 'Không uống ngay vì vẫn còn vi khuẩn, cần đun sôi để nguội trước khi uống.',
+    },
+  });
+  assert.equal(q18Res.isCorrect, true);
+  assert.equal(q18Res.earnedPoints, 1.0);
+});
