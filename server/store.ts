@@ -17,6 +17,7 @@ export interface StoredStudent {
 
 export interface DatabaseState {
   rosterVersion?: string;
+  seededDefaultLessonIds?: string[];
   teacherName: string;
   teacherPasswordHash: string | null;
   lessons: Lesson[];
@@ -82,11 +83,16 @@ function buildOfficialStudents(createdAt: string): StoredStudent[] {
   }));
 }
 
+const DEFAULT_QUESTION_LESSON_IDS = Array.from(
+  new Set(INITIAL_QUESTIONS.map((q) => q.lessonId))
+);
+
 function createInitialSeed(): DatabaseState {
   const createdAt = new Date().toISOString();
 
   return {
     rosterVersion: OFFICIAL_ROSTER_VERSION,
+    seededDefaultLessonIds: [...DEFAULT_QUESTION_LESSON_IDS],
     teacherName: 'Giáo viên Khoa học 4',
     teacherPasswordHash: null,
     lessons: structuredClone(INITIAL_LESSONS),
@@ -96,14 +102,40 @@ function createInitialSeed(): DatabaseState {
   };
 }
 
-function migrateIfNeeded(parsed: DatabaseState): { state: DatabaseState; changed: boolean } {
+function migrateIfNeeded(parsed: DatabaseState): {
+  state: DatabaseState;
+  changed: boolean;
+  rosterReset: boolean;
+} {
+  let changed = false;
+  let rosterReset = false;
+
   if (parsed.rosterVersion !== OFFICIAL_ROSTER_VERSION) {
     parsed.rosterVersion = OFFICIAL_ROSTER_VERSION;
     parsed.students = buildOfficialStudents(new Date().toISOString());
     parsed.attempts = [];
-    return { state: parsed, changed: true };
+    changed = true;
+    rosterReset = true;
   }
-  return { state: parsed, changed: false };
+
+  const seededSet = new Set(parsed.seededDefaultLessonIds ?? []);
+  for (const lessonId of DEFAULT_QUESTION_LESSON_IDS) {
+    if (seededSet.has(lessonId)) continue;
+    const alreadyHasQuestions = parsed.questions.some((q) => q.lessonId === lessonId);
+    if (!alreadyHasQuestions) {
+      parsed.questions.push(
+        ...structuredClone(INITIAL_QUESTIONS.filter((q) => q.lessonId === lessonId))
+      );
+    }
+    seededSet.add(lessonId);
+    changed = true;
+  }
+
+  if (changed) {
+    parsed.seededDefaultLessonIds = Array.from(seededSet);
+  }
+
+  return { state: parsed, changed, rosterReset };
 }
 
 async function redisGetState(creds: { url: string; token: string }): Promise<DatabaseState | null> {
@@ -264,7 +296,7 @@ export async function loadDatabase(): Promise<DatabaseState> {
       const migrated = migrateIfNeeded(existing);
       if (migrated.changed) {
         await redisSetState(redisCreds, migrated.state);
-        if (migrated.state.students.length > 0) {
+        if (migrated.rosterReset && migrated.state.students.length > 0) {
           await redisPipeline(
             redisCreds,
             migrated.state.students.map((stu) => ['DEL', attemptsKey(stu.id)])

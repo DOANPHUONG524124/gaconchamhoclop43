@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { INITIAL_LESSONS, INITIAL_QUESTIONS } from '../src/shared/curriculum.js';
 import type { AttemptRecord } from '../src/shared/types.js';
-import { appendAttempt, getAllAttempts, getStudentAttempts, loadDatabase } from './store.js';
+import { OFFICIAL_ROSTER_VERSION } from './officialRoster.js';
+import {
+  appendAttempt,
+  getAllAttempts,
+  getStudentAttempts,
+  loadDatabase,
+  saveDatabase,
+} from './store.js';
 
 /**
  * Redis giả trong bộ nhớ, đủ lệnh để chạy lớp lưu trữ: GET, SET, LPUSH, LTRIM, LRANGE, DEL.
@@ -65,6 +73,7 @@ function installFakeRedis() {
   }) as typeof fetch;
 
   return {
+    strings,
     lists,
     restore() {
       globalThis.fetch = realFetch;
@@ -154,6 +163,61 @@ test('Bài làm cũ nằm trong cơ sở dữ liệu chính vẫn được đọ
       mine.map((a) => a.attemptNumber),
       [2, 1]
     );
+  } finally {
+    fake.restore();
+    if (prevUrl === undefined) delete process.env.KV_REST_API_URL;
+    else process.env.KV_REST_API_URL = prevUrl;
+    if (prevTok === undefined) delete process.env.KV_REST_API_TOKEN;
+    else process.env.KV_REST_API_TOKEN = prevTok;
+  }
+});
+
+test('DB cũ trên Redis tự đồng bộ câu hỏi Bài 3 mà không xóa học sinh hay bài làm cũ', async () => {
+  const prevUrl = process.env.KV_REST_API_URL;
+  const prevTok = process.env.KV_REST_API_TOKEN;
+  process.env.KV_REST_API_URL = 'https://fake.upstash.io';
+  process.env.KV_REST_API_TOKEN = 'token-gia';
+  const fake = installFakeRedis();
+
+  try {
+    const legacyState = {
+      rosterVersion: OFFICIAL_ROSTER_VERSION,
+      teacherName: 'Cô Lan',
+      teacherPasswordHash: 'stored-hash',
+      lessons: structuredClone(INITIAL_LESSONS),
+      questions: structuredClone(INITIAL_QUESTIONS.filter((q) => q.lessonId === 'lesson-01')),
+      students: [
+        {
+          id: 'stu-hs01',
+          studentCode: 'HS01',
+          fullName: 'Học Sinh Một',
+          className: '4A3',
+          passwordHash: 'hash-1',
+          createdAt: '2026-10-01T00:00:00.000Z',
+        },
+      ],
+      attempts: [],
+    };
+    fake.strings.set('ga-con-cham-chi:db:v1', JSON.stringify(legacyState));
+    const existingAttempt = makeAttempt('stu-hs01', 1);
+    fake.lists.set('ga-con-cham-chi:attempts:v2:stu-hs01', [JSON.stringify(existingAttempt)]);
+
+    const db = await loadDatabase();
+    assert.equal(db.students.length, 1);
+    assert.equal(db.students[0].fullName, 'Học Sinh Một');
+    assert.equal(db.teacherName, 'Cô Lan');
+    assert.equal(db.questions.filter((q) => q.lessonId === 'lesson-01').length, 20);
+    assert.equal(db.questions.filter((q) => q.lessonId === 'lesson-03').length, 20);
+
+    const mine = await getStudentAttempts(db, 'stu-hs01');
+    assert.equal(mine.length, 1, 'Bài làm cũ trong Redis list phải được giữ nguyên');
+    assert.equal(mine[0].id, existingAttempt.id);
+
+    // Nếu giáo viên xóa hết câu hỏi Bài 3 sau khi đã seed, lần tải sau không tự chèn lại
+    db.questions = db.questions.filter((q) => q.lessonId !== 'lesson-03');
+    await saveDatabase(db);
+    const reloaded = await loadDatabase();
+    assert.equal(reloaded.questions.filter((q) => q.lessonId === 'lesson-03').length, 0);
   } finally {
     fake.restore();
     if (prevUrl === undefined) delete process.env.KV_REST_API_URL;
