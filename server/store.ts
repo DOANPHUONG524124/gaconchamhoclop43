@@ -144,6 +144,116 @@ async function redisSetState(
   }
 }
 
+// ---------------------------------------------------------------------------
+// BÀI LÀM CỦA HỌC SINH: mỗi học sinh có một danh sách (Redis list) riêng.
+// Bài mới được thêm bằng LPUSH (một lệnh nguyên tử) nên nhiều học sinh nộp bài
+// cùng lúc sẽ KHÔNG ghi đè lẫn nhau như khi ghi lại cả cơ sở dữ liệu.
+// ---------------------------------------------------------------------------
+
+const MAX_ATTEMPTS_PER_STUDENT = 1000;
+
+function attemptsKey(studentId: string): string {
+  return `ga-con-cham-chi:attempts:v2:${studentId}`;
+}
+
+interface RedisPipelineItem {
+  result?: unknown;
+  error?: string;
+}
+
+async function redisPipeline(
+  creds: { url: string; token: string },
+  commands: string[][]
+): Promise<RedisPipelineItem[]> {
+  const res = await fetch(`${creds.url}/pipeline`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${creds.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(commands),
+  });
+  if (!res.ok) {
+    throw new Error(`Redis pipeline failed with status ${res.status}`);
+  }
+  const body = (await res.json()) as RedisPipelineItem[];
+  const failed = Array.isArray(body) ? body.find((item) => item.error) : undefined;
+  if (failed) {
+    throw new Error(`Redis command error: ${failed.error}`);
+  }
+  return Array.isArray(body) ? body : [];
+}
+
+function parseAttemptList(result: unknown): AttemptRecord[] {
+  if (!Array.isArray(result)) return [];
+  const parsed: AttemptRecord[] = [];
+  for (const raw of result) {
+    if (typeof raw !== 'string') continue;
+    try {
+      const item = JSON.parse(raw) as AttemptRecord;
+      if (item && typeof item.id === 'string' && typeof item.studentId === 'string') {
+        parsed.push(item);
+      }
+    } catch {
+      // bỏ qua mục hỏng, không làm hỏng cả danh sách
+    }
+  }
+  return parsed;
+}
+
+/** Gộp bài làm cũ (nằm trong cơ sở dữ liệu chính) với bài làm mới, bỏ trùng, mới nhất trước. */
+function mergeAttempts(legacy: AttemptRecord[], fresh: AttemptRecord[]): AttemptRecord[] {
+  const byId = new Map<string, AttemptRecord>();
+  for (const item of [...legacy, ...fresh]) {
+    if (!byId.has(item.id)) byId.set(item.id, item);
+  }
+  return Array.from(byId.values()).sort((a, b) =>
+    a.submittedAt < b.submittedAt ? 1 : a.submittedAt > b.submittedAt ? -1 : 0
+  );
+}
+
+/** Lưu MỘT bài làm. Với Redis chỉ thêm đúng bài này, không ghi đè dữ liệu của em khác. */
+export async function appendAttempt(db: DatabaseState, attempt: AttemptRecord): Promise<void> {
+  const creds = getRedisCredentials();
+  if (creds) {
+    const key = attemptsKey(attempt.studentId);
+    await redisPipeline(creds, [
+      ['LPUSH', key, JSON.stringify(attempt)],
+      ['LTRIM', key, '0', String(MAX_ATTEMPTS_PER_STUDENT - 1)],
+    ]);
+    return;
+  }
+  db.attempts.unshift(attempt);
+  await saveDatabase(db);
+}
+
+/** Bài làm của một học sinh (mới nhất trước). */
+export async function getStudentAttempts(
+  db: DatabaseState,
+  studentId: string
+): Promise<AttemptRecord[]> {
+  const legacy = (db.attempts ?? []).filter((a) => a.studentId === studentId);
+  const creds = getRedisCredentials();
+  if (!creds) return mergeAttempts(legacy, []);
+
+  const [item] = await redisPipeline(creds, [['LRANGE', attemptsKey(studentId), '0', '-1']]);
+  return mergeAttempts(legacy, parseAttemptList(item?.result));
+}
+
+/** Bài làm của cả lớp (mới nhất trước), dùng cho báo cáo giáo viên. */
+export async function getAllAttempts(db: DatabaseState): Promise<AttemptRecord[]> {
+  const legacy = db.attempts ?? [];
+  const creds = getRedisCredentials();
+  if (!creds || db.students.length === 0) return mergeAttempts(legacy, []);
+
+  const items = await redisPipeline(
+    creds,
+    db.students.map((stu) => ['LRANGE', attemptsKey(stu.id), '0', '-1'])
+  );
+  const fresh = items.flatMap((item) => parseAttemptList(item.result));
+  return mergeAttempts(legacy, fresh);
+}
+
 let cachedLocalState: DatabaseState | null = null;
 
 export async function loadDatabase(): Promise<DatabaseState> {
@@ -154,6 +264,12 @@ export async function loadDatabase(): Promise<DatabaseState> {
       const migrated = migrateIfNeeded(existing);
       if (migrated.changed) {
         await redisSetState(redisCreds, migrated.state);
+        if (migrated.state.students.length > 0) {
+          await redisPipeline(
+            redisCreds,
+            migrated.state.students.map((stu) => ['DEL', attemptsKey(stu.id)])
+          );
+        }
       }
       return migrated.state;
     }

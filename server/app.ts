@@ -16,7 +16,10 @@ import {
 } from './auth.js';
 import { normalizeStudentCode } from './officialRoster.js';
 import {
+  appendAttempt,
+  getAllAttempts,
   getStorageMode,
+  getStudentAttempts,
   loadDatabase,
   saveDatabase,
   type DatabaseState,
@@ -108,9 +111,12 @@ function normalizeCode(input: unknown): string {
   return normalizeStudentCode(input);
 }
 
-function buildTeacherStudentReports(db: DatabaseState): TeacherStudentReport[] {
+function buildTeacherStudentReports(
+  db: DatabaseState,
+  allAttempts: AttemptRecord[]
+): TeacherStudentReport[] {
   return db.students.map((stu) => {
-    const stuAttempts = db.attempts.filter((a) => a.studentId === stu.id);
+    const stuAttempts = allAttempts.filter((a) => a.studentId === stu.id);
     const lessonsPracticed = new Set(stuAttempts.map((a) => a.lessonId)).size;
     const totalCorrectSum = stuAttempts.reduce((sum, a) => sum + a.correctCount, 0);
     const totalQSum = stuAttempts.reduce((sum, a) => sum + a.totalQuestions, 0);
@@ -353,6 +359,9 @@ export function createApiApp(): express.Express {
       const db = await loadDatabase();
       const user = req.authUser!;
 
+      const myAllAttempts =
+        user.role === 'student' ? await getStudentAttempts(db, user.id) : [];
+
       const summaries: LessonSummary[] = db.lessons.map((lesson) => {
         const lessonQs = db.questions.filter((q) => q.lessonId === lesson.id);
         const questionCounts = {
@@ -366,9 +375,7 @@ export function createApiApp(): express.Express {
           return { ...lesson, questionCounts };
         }
 
-        const myAttempts = db.attempts.filter(
-          (a) => a.studentId === user.id && a.lessonId === lesson.id
-        );
+        const myAttempts = myAllAttempts.filter((a) => a.lessonId === lesson.id);
 
         const levelBestScores: NonNullable<LessonSummary['studentStats']>['levelBestScores'] = {
           1: undefined,
@@ -503,8 +510,9 @@ export function createApiApp(): express.Express {
       }
 
       const summary = calculateLevelSummary(validResponses);
-      const prevCount = db.attempts.filter(
-        (a) => a.studentId === user.id && a.lessonId === lesson.id && a.level === level
+      const myAttempts = await getStudentAttempts(db, user.id);
+      const prevCount = myAttempts.filter(
+        (a) => a.lessonId === lesson.id && a.level === level
       ).length;
 
       const record: AttemptRecord = {
@@ -529,8 +537,8 @@ export function createApiApp(): express.Express {
         submittedAt: new Date().toISOString(),
       };
 
-      db.attempts.unshift(record);
-      await saveDatabase(db);
+      // Chỉ lưu đúng bài này; không ghi đè dữ liệu của các em khác nộp cùng lúc.
+      await appendAttempt(db, record);
 
       res.status(201).json({ attempt: record });
     })
@@ -542,7 +550,7 @@ export function createApiApp(): express.Express {
     asyncHandler(async (req, res) => {
       const db = await loadDatabase();
       const user = req.authUser!;
-      const attempts = db.attempts.filter((a) => a.studentId === user.id);
+      const attempts = await getStudentAttempts(db, user.id);
       res.json({ attempts });
     })
   );
@@ -948,7 +956,8 @@ export function createApiApp(): express.Express {
     requireTeacher,
     asyncHandler(async (_req, res) => {
       const db = await loadDatabase();
-      res.json({ students: buildTeacherStudentReports(db) });
+      const attempts = await getAllAttempts(db);
+      res.json({ students: buildTeacherStudentReports(db, attempts) });
     })
   );
 
@@ -957,7 +966,7 @@ export function createApiApp(): express.Express {
     requireTeacher,
     asyncHandler(async (_req, res) => {
       const db = await loadDatabase();
-      const reports = buildTeacherStudentReports(db);
+      const reports = buildTeacherStudentReports(db, await getAllAttempts(db));
       const csv = buildStudentsSummaryCsv(reports);
       const filename = `tien-do-hoc-sinh-${formatIsoDateStamp()}.csv`;
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -971,7 +980,7 @@ export function createApiApp(): express.Express {
     requireTeacher,
     asyncHandler(async (_req, res) => {
       const db = await loadDatabase();
-      const reports = buildTeacherStudentReports(db);
+      const reports = buildTeacherStudentReports(db, await getAllAttempts(db));
       const csv = buildStudentAttemptsCsv(reports);
       const filename = `chi-tiet-luot-lam-bai-${formatIsoDateStamp()}.csv`;
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
