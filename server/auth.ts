@@ -1,10 +1,40 @@
 import crypto from 'node:crypto';
 import type { AuthRole, AuthUser } from '../src/shared/types';
 
-const SESSION_SECRET =
-  process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16
-    ? process.env.SESSION_SECRET.trim()
-    : crypto.randomBytes(32).toString('hex');
+function resolveSessionSecret(): { secret: string; stable: boolean } {
+  const explicit = process.env.SESSION_SECRET?.trim();
+  if (explicit && explicit.length >= 16) {
+    return { secret: explicit, stable: true };
+  }
+
+  // Vercel chạy nhiều instance serverless: nếu mỗi instance tự sinh khóa ngẫu nhiên
+  // thì token đăng nhập ở instance này sẽ bị instance khác từ chối (lỗi 401).
+  // Vì vậy khi thiếu SESSION_SECRET, ta dẫn xuất một khóa ỔN ĐỊNH từ một bí mật
+  // khác đã được cấu hình sẵn (token Redis hoặc mật khẩu giáo viên).
+  const anchor = (
+    process.env.KV_REST_API_TOKEN ||
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.TEACHER_PASSCODE ||
+    ''
+  ).trim();
+  if (anchor.length >= 8) {
+    const derived = crypto
+      .createHmac('sha256', 'ga-con-cham-chi:session:v1')
+      .update(anchor)
+      .digest('hex');
+    return { secret: derived, stable: true };
+  }
+
+  return { secret: crypto.randomBytes(32).toString('hex'), stable: false };
+}
+
+const resolvedSecret = resolveSessionSecret();
+const SESSION_SECRET = resolvedSecret.secret;
+
+/** true nếu khóa ký token giống nhau giữa các lần khởi động / các instance. */
+export function isSessionSecretStable(): boolean {
+  return resolvedSecret.stable;
+}
 
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 

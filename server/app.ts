@@ -10,6 +10,7 @@ import {
   createSessionToken,
   getEnvTeacherPasscode,
   hashPassword,
+  isSessionSecretStable,
   verifyPassword,
   verifySessionToken,
 } from './auth';
@@ -158,6 +159,7 @@ export function createApiApp(): express.Express {
       ok: true,
       storageMode: getStorageMode(),
       aiEnabled: Boolean(apiKey && apiKey !== 'MY_GEMINI_API_KEY'),
+      sessionSecretStable: isSessionSecretStable(),
     });
   });
 
