@@ -1520,4 +1520,648 @@ export const INITIAL_QUESTIONS: Question[] = [
     explanation:
       'Nên lọc bỏ cặn và khử mùi clo bằng thiết bị lọc phù hợp rồi đun sôi để nguội khi uống. Nguồn nước sạch có hạn và giữ vai trò sống còn nên cần bảo vệ và tiết kiệm mỗi ngày.',
   },
+
+  // =========================================================================
+  // BÀI 4: KHÔNG KHÍ CÓ Ở ĐÂU? THÀNH PHẦN VÀ TÍNH CHẤT CỦA KHÔNG KHÍ
+  // 20 CÂU HỎI — PHÂN CHIA THEO 3 CẤP ĐỘ CHINH PHỤC (THÔNG TƯ 27: 3.5đ - 3.5đ - 3.0đ)
+  // =========================================================================
+
+  // =========================================================================
+  // MỨC 1: NHẬN BIẾT (Câu 1 -> Câu 7 | Tổng: 3.5 điểm)
+  // =========================================================================
+  {
+    id: 'l4-q1',
+    lessonId: 'lesson-04',
+    level: 1,
+    order: 1,
+    type: 'single_choice',
+    prompt: 'Không khí có những tính chất nào sau đây?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Không khí có màu xanh nhạt, mùi thơm dễ chịu và có hình tròn cố định.' },
+      { id: 'B', text: 'Không khí trong suốt, không màu, không mùi, không vị, không có hình dạng nhất định.' },
+      { id: 'C', text: 'Không khí là chất lỏng trong suốt, có vị ngọt nhẹ và chảy từ cao xuống thấp.' },
+      { id: 'D', text: 'Không khí màu trắng đục, có mùi hôi và không bao giờ thay đổi thể tích.' },
+    ],
+    correctOptionIds: ['B'],
+    hint: 'Em hãy hít thở và nhìn xung quanh xem không khí sạch có màu sắc, mùi vị hay hình dạng cố định nào không nhé!',
+    explanation:
+      'Không khí sạch là chất khí trong suốt, không màu, không mùi, không vị và không có hình dạng nhất định.',
+  },
+  {
+    id: 'l4-q2',
+    lessonId: 'lesson-04',
+    level: 1,
+    order: 2,
+    type: 'single_choice',
+    prompt: 'Không khí tồn tại ở đâu xung quanh chúng ta?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Chỉ tồn tại ở trên bầu trời cao, nơi có những đám mây lơ lửng.' },
+      { id: 'B', text: 'Chỉ có ở ngoài trời, bên trong các phòng kín không có không khí.' },
+      { id: 'C', text: 'Không khí có ở xung quanh mọi vật và có ở khắp các chỗ rỗng bên trong các vật.' },
+      { id: 'D', text: 'Chỉ có ở các vùng biển và rừng núi nhiệt đới.' },
+    ],
+    correctOptionIds: ['C'],
+    hint: 'Nhớ lại thí nghiệm úp cốc hoặc thả viên gạch khô vào nước: không khí không chỉ ở ngoài trời mà còn ở đâu nữa?',
+    explanation:
+      'Không khí có ở xung quanh mọi vật và có ở khắp các chỗ rỗng bên trong các vật.',
+  },
+  {
+    id: 'l4-q3',
+    lessonId: 'lesson-04',
+    level: 1,
+    order: 3,
+    type: 'single_choice',
+    prompt:
+      'Trong các thành phần của không khí, khí nào có vai trò quan trọng nhất duy trì sự sống (hô hấp của con người, động vật, thực vật) và duy trì sự cháy?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Khí các-bô-níc' },
+      { id: 'B', text: 'Khí ni-tơ' },
+      { id: 'C', text: 'Khí ô-xi' },
+      { id: 'D', text: 'Khí hi-đrô' },
+    ],
+    correctOptionIds: ['C'],
+    hint: 'Con người và động vật hít khí gì vào để thở và ngọn nến cần khí gì để tiếp tục cháy?',
+    explanation:
+      'Khí ô-xi rất cần cho sự hô hấp của con người, động vật, thực vật và duy trì sự cháy.',
+  },
+  {
+    id: 'l4-q4',
+    lessonId: 'lesson-04',
+    level: 1,
+    order: 4,
+    type: 'single_choice',
+    prompt: 'Thành phần khí nào chiếm tỉ lệ thể tích lớn nhất (nhiều nhất) trong không khí?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Khí ô-xi (chiếm khoảng 21%)' },
+      { id: 'B', text: 'Khí ni-tơ (chiếm khoảng 78%)' },
+      { id: 'C', text: 'Khí các-bô-níc (chiếm khoảng 50%)' },
+      { id: 'D', text: 'Hơi nước và khói bụi (chiếm khoảng 80%)' },
+    ],
+    correctOptionIds: ['B'],
+    hint: 'Khí ô-xi chỉ chiếm khoảng 21% (khoảng 1/5), còn gần 4/5 thể tích không khí là một loại khí khác!',
+    explanation:
+      'Trong không khí, khí ni-tơ chiếm tỉ lệ thể tích lớn nhất (khoảng 78%), khí ô-xi chiếm khoảng 21% và khoảng 1% là các khí khác.',
+  },
+  {
+    id: 'l4-q5',
+    lessonId: 'lesson-04',
+    level: 1,
+    order: 5,
+    type: 'single_choice',
+    prompt:
+      'Khi thổi không khí vào các quả bóng bay có hình dạng khác nhau (quả bóng tròn, quả bóng dài, quả bóng hình con thỏ), các quả bóng đều căng phồng theo hình dáng của từng vỏ bóng. Hiện tượng này chứng minh tính chất gì của không khí?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Không khí luôn có hình tròn cố định.' },
+      { id: 'B', text: 'Không khí không có hình dạng nhất định mà có hình dạng của vật chứa nó.' },
+      { id: 'C', text: 'Không khí có thể hòa tan được cao su.' },
+      { id: 'D', text: 'Không khí là chất lỏng có thể chảy từ nơi này sang nơi khác.' },
+    ],
+    correctOptionIds: ['B'],
+    hint: 'Vì sao cùng là không khí thổi ra nhưng vào bóng tròn thì thành hình tròn, vào bóng dài lại thành hình dài?',
+    explanation:
+      'Không khí không có hình dạng nhất định mà luôn mang hình dạng của vật chứa nó.',
+  },
+  {
+    id: 'l4-q6',
+    lessonId: 'lesson-04',
+    level: 1,
+    order: 6,
+    type: 'fill_wordbank',
+    prompt:
+      'Em hãy chọn các từ thích hợp trong khung gợi ý dưới đây để điền vào chỗ trống (...) tương ứng trong các câu sau:',
+    subtitle: 'Bấm chọn từ trong khung để điền vào từng ô trống (0,1 điểm/ý)',
+    points: 0.6,
+    wordBank: ['chỗ rỗng', 'ô-xi', 'ni-tơ', 'nén lại', 'giãn ra', 'không màu'],
+    blanks: [
+      {
+        id: 'l4b1',
+        label: 'a) Ô trống (1)',
+        beforeText: 'a) Không khí là chất khí trong suốt,',
+        afterText: ', không mùi, không vị và không có hình dạng nhất định.',
+        acceptedAnswers: ['không màu'],
+        displayAnswer: 'không màu',
+      },
+      {
+        id: 'l4b2',
+        label: 'b) Ô trống (2)',
+        beforeText: 'b) Không khí có ở xung quanh mọi vật và có ở khắp các',
+        afterText: 'bên trong các vật.',
+        acceptedAnswers: ['chỗ rỗng'],
+        displayAnswer: 'chỗ rỗng',
+      },
+      {
+        id: 'l4b3',
+        label: 'c) Ô trống (3)',
+        beforeText: 'c) Khi chịu lực tác động, không khí có thể bị',
+        afterText: '',
+        acceptedAnswers: ['nén lại'],
+        displayAnswer: 'nén lại',
+      },
+      {
+        id: 'l4b4',
+        label: 'c) Ô trống (4)',
+        beforeText: 'hoặc tự',
+        afterText: 'khi thôi tác động lực.',
+        acceptedAnswers: ['giãn ra'],
+        displayAnswer: 'giãn ra',
+      },
+      {
+        id: 'l4b5',
+        label: 'd) Ô trống (5)',
+        beforeText: 'd) Trong thành phần của không khí, khí',
+        afterText: 'chiếm tỉ lệ lớn nhất,',
+        acceptedAnswers: ['ni-tơ', 'nitơ', 'ni tơ'],
+        displayAnswer: 'ni-tơ',
+      },
+      {
+        id: 'l4b6',
+        label: 'd) Ô trống (6)',
+        beforeText: 'còn khí',
+        afterText: 'là chất khí duy trì sự hô hấp của sinh vật và duy trì sự cháy.',
+        acceptedAnswers: ['ô-xi', 'oxi', 'oxy', 'ô xi'],
+        displayAnswer: 'ô-xi',
+      },
+    ],
+    hint: 'Gợi ý: (1) tính chất nhìn thấy của không khí; (2) nơi không khí ẩn trong vật; (3)-(4) tính chất khi bị ép và khi buông tay; (5) khí chiếm ~78%; (6) khí duy trì sự sống và sự cháy.',
+    explanation:
+      'Đáp án đúng: (1) không màu; (2) chỗ rỗng; (3) nén lại; (4) giãn ra; (5) ni-tơ; (6) ô-xi.',
+  },
+  {
+    id: 'l4-q7',
+    lessonId: 'lesson-04',
+    level: 1,
+    order: 7,
+    type: 'matching',
+    prompt:
+      'Em hãy nối tên thành phần của không khí ở Cột A với vai trò, đặc điểm tương ứng ở Cột B:',
+    subtitle: 'Chọn một mục ở Cột A rồi chọn đặc điểm tương ứng ở Cột B',
+    points: 0.4,
+    matchingLeft: [
+      { id: '1', text: '1. Khí ô-xi (Oxygen)' },
+      { id: '2', text: '2. Khí ni-tơ (Nitrogen)' },
+      { id: '3', text: '3. Khí các-bô-níc (Carbon dioxide)' },
+      { id: '4', text: '4. Hơi nước trong không khí' },
+      { id: '5', text: '5. Khói bụi, vi khuẩn lơ lửng' },
+    ],
+    matchingRight: [
+      { id: 'A', text: 'A. Chiếm thể tích nhiều nhất (khoảng 78%) trong không khí.' },
+      { id: 'B', text: 'B. Ngưng tụ lại tạo thành các hạt nước nhỏ hình thành mây, mưa, sương.' },
+      { id: 'C', text: 'C. Cần cho sự hô hấp của con người, động thực vật và duy trì sự cháy.' },
+      { id: 'D', text: 'D. Khí do sinh vật thở ra, được cây xanh hấp thụ để quang hợp vào ban ngày.' },
+      { id: 'E', text: 'E. Các tạp chất lơ lửng làm giảm độ trong lành, gây ô nhiễm không khí.' },
+    ],
+    correctMatches: {
+      '1': ['C'],
+      '2': ['A'],
+      '3': ['D'],
+      '4': ['B'],
+      '5': ['E'],
+    },
+    hint: 'Gợi ý: Ô-xi duy trì hô hấp & sự cháy; ni-tơ chiếm 78%; các-bô-níc giúp cây quang hợp; hơi nước ngưng tụ tạo mây mưa; khói bụi gây ô nhiễm.',
+    explanation:
+      'Ô-xi cần cho hô hấp và sự cháy; Ni-tơ chiếm thể tích nhiều nhất (~78%); Các-bô-níc được cây hấp thụ để quang hợp; Hơi nước ngưng tụ tạo mây, mưa, sương; Khói bụi gây ô nhiễm không khí.',
+  },
+
+  // =========================================================================
+  // MỨC 2: THÔNG HIỂU (Câu 8 -> Câu 15 | Tổng: 3.5 điểm)
+  // =========================================================================
+  {
+    id: 'l4-q8',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 8,
+    type: 'single_choice',
+    prompt:
+      'Nhúng một chiếc cốc thủy tinh rỗng theo chiều thẳng đứng dốc ngược miệng cốc vào một chậu nước, ta thấy nước không thể tràn vào bên trong cốc được. Hiện tượng này chứng minh điều gì?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Nước trong chậu sợ không khí nên tự lùi ra xa.' },
+      { id: 'B', text: 'Thủy tinh có tính chất hút nước làm nước bay hơi hết.' },
+      { id: 'C', text: 'Bên trong cốc chứa đầy không khí đã chiếm chỗ, ngăn cản không cho nước tràn vào.' },
+      { id: 'D', text: 'Đáy cốc thủy tinh quá dày làm nước không thấm qua được.' },
+    ],
+    correctOptionIds: ['C'],
+    hint: 'Chiếc cốc tuy nhìn như "trống rỗng" nhưng thực chất bên trong nó đang có vật gì chiếm chỗ sẵn rồi?',
+    explanation:
+      'Bên trong chiếc cốc "rỗng" thực chất chứa đầy không khí; không khí chiếm chỗ nên ngăn cản không cho nước tràn vào cốc.',
+  },
+  {
+    id: 'l4-q9',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 9,
+    type: 'single_choice',
+    prompt:
+      'Khi thả một viên phấn viết bảng khô hoặc một miếng bọt biển khô vào cốc nước, ta quan sát thấy có rất nhiều bọt khí li ti sủi lên mặt nước. Hiện tượng này giải thích điều gì?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Viên phấn và bọt biển tác dụng hóa học với nước tạo ra chất khí mới.' },
+      {
+        id: 'B',
+        text: 'Bên trong các lỗ rỗng li ti của viên phấn và bọt biển có chứa không khí, khi gặp nước, nước tràn vào đẩy không khí thoát ra ngoài tạo thành bọt khí.',
+      },
+      { id: 'C', text: 'Nước trong cốc bị đun sôi bốc hơi tạo thành bọt.' },
+      { id: 'D', text: 'Bọt khí chính là hạt phấn bị hòa tan biến thành.' },
+    ],
+    correctOptionIds: ['B'],
+    hint: 'Bên trong viên phấn và miếng bọt biển khô có rất nhiều lỗ nhỏ li ti. Các lỗ đó chứa gì trước khi gặp nước?',
+    explanation:
+      'Trong các lỗ rỗng của viên phấn khô và miếng bọt biển có chứa không khí. Khi nhúng vào nước, nước tràn vào chỗ rỗng đẩy không khí thoát ra thành bọt khí.',
+  },
+  {
+    id: 'l4-q10',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 10,
+    type: 'single_choice',
+    prompt:
+      'Dùng một chiếc cốc thủy tinh khô úp kín lên một cây nến đang cháy trên đĩa. Sau một vài giây ngắn, ngọn nến tắt dần và có vài giọt nước nhỏ đọng mờ ở thành trong của cốc. Hiện tượng nến bị tắt chứng minh điều gì?',
+    subtitle: 'Chọn 1 đáp án đúng nhất',
+    points: 0.5,
+    options: [
+      { id: 'A', text: 'Chiếc cốc thủy tinh quá nặng đã đè bẹp ngọn nến.' },
+      {
+        id: 'B',
+        text: 'Lượng khí ô-xi bên trong cốc kín đã bị ngọn nến cháy dùng hết, không còn đủ duy trì sự cháy nên nến tắt.',
+      },
+      { id: 'C', text: 'Không khí bên trong cốc tự nhiên biến mất hoàn toàn.' },
+      { id: 'D', text: 'Gió thổi từ đáy cốc làm ngọn lửa tắt.' },
+    ],
+    correctOptionIds: ['B'],
+    hint: 'Ngọn lửa muốn duy trì sự cháy thì phải cần thành phần khí nào trong không khí?',
+    explanation:
+      'Khi úp kín cốc, lượng khí ô-xi trong cốc bị ngọn nến cháy dùng hết nên sự cháy không thể tiếp tục và ngọn nến bị tắt.',
+  },
+  {
+    id: 'l4-q11',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 11,
+    type: 'multi_choice',
+    prompt:
+      'Trong các hiện tượng và thí nghiệm dưới đây, những trường hợp nào CHỨNG MINH BÊN TRONG CHỖ RỖNG CỦA VẬT CÓ CHỨA KHÔNG KHÍ?',
+    subtitle: 'Chọn 3 đáp án đúng',
+    points: 0.4,
+    requiredSelectCount: 3,
+    options: [
+      { id: 'A', text: 'Thả một cục đất khô hoặc viên gạch khô vào chậu nước thấy sủi bọt tăm li ti.' },
+      {
+        id: 'B',
+        text: 'Dùng phễu rót nước thật nhanh vào miệng chai không có lỗ thoát hơi thì nước chảy rất chậm hoặc bị ứ lại.',
+      },
+      { id: 'C', text: 'Nhúng miếng bọt biển khô vào nước và bóp mạnh thấy nhiều bọt khí ục lên mặt nước.' },
+      { id: 'D', text: 'Đường kính trắng tan hoàn toàn khi khuấy vào cốc nước ấm.' },
+      { id: 'E', text: 'Băng tuyết trên đỉnh núi tan chảy thành dòng nước suối vào mùa xuân.' },
+    ],
+    correctOptionIds: ['A', 'B', 'C'],
+    hint: 'Gợi ý: Đường tan là tính chất hòa tan của nước, băng tan là sự chuyển thể của nước. Hãy chọn 3 hiện tượng liên quan đến bọt khí thoát ra hoặc không khí bị kẹt trong chai nhé!',
+    explanation:
+      'Thả đất/gạch khô thấy sủi bọt khí, rót nước vào chai kín bị không khí trong chai cản lại, và bóp bọt biển dưới nước thấy bọt khí thoát ra đều chứng minh không khí có trong chỗ rỗng của vật.',
+  },
+  {
+    id: 'l4-q12',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 12,
+    type: 'multi_choice',
+    prompt:
+      "Những vật dụng, thiết bị nào trong cuộc sống hằng ngày hoạt động dựa trên tính chất 'KHÔNG KHÍ CÓ THỂ BỊ NÉN LẠI HOẶC GIÃN RA'?",
+    subtitle: 'Chọn 3 đáp án đúng',
+    points: 0.4,
+    requiredSelectCount: 3,
+    options: [
+      { id: 'A', text: 'Chiếc bơm tay dùng để bơm căng lốp xe đạp, xe máy.' },
+      { id: 'B', text: 'Quả bóng đá, bóng chuyền bơm căng có độ nảy rất tốt khi rơi xuống đất.' },
+      { id: 'C', text: 'Bình xịt nén khí và bình dưỡng khí lặn biển nén lượng lớn không khí vào bình kim loại nhỏ.' },
+      { id: 'D', text: 'Chiếc đĩa sứ dùng để đựng thức ăn chín trên bàn ăn.' },
+      { id: 'E', text: 'Chiếc cốc thủy tinh trong suốt dùng để uống nước.' },
+    ],
+    correctOptionIds: ['A', 'B', 'C'],
+    hint: 'Gợi ý: Chiếc đĩa sứ và cốc thủy tinh không nén không khí bên trong. Hãy chọn 3 vật dụng chứa và nén không khí tạo độ nảy hoặc áp suất!',
+    explanation:
+      'Bơm tay, quả bóng căng hơi có độ nảy và bình xịt nén khí/bình dưỡng khí đều hoạt động dựa trên tính chất không khí có thể bị nén lại hoặc giãn ra.',
+  },
+  {
+    id: 'l4-q13',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 13,
+    type: 'multi_choice',
+    prompt:
+      'Những nhận định nào sau đây là ĐÚNG về thành phần và vai trò của không khí xung quanh chúng ta?',
+    subtitle: 'Chọn 3 đáp án đúng',
+    points: 0.4,
+    requiredSelectCount: 3,
+    options: [
+      { id: 'A', text: 'Khí ô-xi chiếm khoảng 1/5 thể tích không khí và là khí không thể thiếu cho sự sống của sinh vật.' },
+      { id: 'B', text: 'Trong không khí luôn có chứa hơi nước dù mắt thường không nhìn thấy ở điều kiện khô ráo.' },
+      { id: 'C', text: 'Khí các-bô-níc là khí chiếm tỉ lệ cao nhất trong không khí, lên tới hơn 90%.' },
+      {
+        id: 'D',
+        text: 'Ban ngày dưới ánh sáng mặt trời, cây xanh hấp thụ khí các-bô-níc và giải phóng khí ô-xi giúp không khí trong lành.',
+      },
+      { id: 'E', text: 'Không khí hoàn toàn tinh khiết 100% và không bao giờ chứa hạt bụi hay vi khuẩn.' },
+    ],
+    correctOptionIds: ['A', 'B', 'D'],
+    hint: 'Gợi ý: Khí chiếm nhiều nhất là ni-tơ (không phải các-bô-níc), và trong không khí vẫn có thể lẫn bụi, vi khuẩn. Hãy chọn 3 nhận định đúng!',
+    explanation:
+      'Khí ô-xi chiếm khoảng 1/5 (~21%) duy trì sự sống; không khí luôn chứa hơi nước; và ban ngày cây xanh quang hợp hấp thụ khí các-bô-níc, giải phóng khí ô-xi.',
+  },
+  {
+    id: 'l4-q14',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 14,
+    type: 'fill_free',
+    prompt: 'Dựa vào kiến thức khoa học đã học, em hãy điền từ ngữ chính xác nhất vào các chỗ trống (...):',
+    subtitle: 'Nhập từ thích hợp vào từng ô trống',
+    points: 0.4,
+    blanks: [
+      {
+        id: 'l4f1',
+        label: 'Câu a)',
+        beforeText: 'a) Khi ta bóp xẹp một quả bóng cao su rồi buông tay ra, quả bóng phồng trở lại hình dạng ban đầu là nhờ tính chất không khí có thể tự',
+        afterText: '.',
+        acceptedAnswers: ['giãn ra', 'gian ra'],
+        displayAnswer: 'giãn ra',
+      },
+      {
+        id: 'l4f2',
+        label: 'Câu b) Ô trống (1)',
+        beforeText: 'b) Khí',
+        afterText: 'trong không khí rất cần cho sự cháy,',
+        acceptedAnswers: ['ô-xi', 'oxi', 'oxy', 'ô xi'],
+        displayAnswer: 'ô-xi',
+      },
+      {
+        id: 'l4f3',
+        label: 'Câu b) Ô trống (2)',
+        beforeText: 'khi úp kín cốc thủy tinh lên ngọn nến đang cháy thì sau vài giây ngọn nến sẽ bị',
+        afterText: 'vì hết khí này.',
+        acceptedAnswers: ['tắt', 'dập tắt', 'tắt dần', 'tắt ngúm'],
+        displayAnswer: 'tắt',
+      },
+      {
+        id: 'l4f4',
+        label: 'Câu c)',
+        beforeText:
+          'c) Khi đặt một cốc nước đá lạnh lên bàn, xung quanh thành ngoài của cốc xuất hiện những giọt nước đọng là bằng chứng chứng minh trong không khí luôn có chứa',
+        afterText: '.',
+        acceptedAnswers: ['hơi nước', 'hoi nuoc'],
+        displayAnswer: 'hơi nước',
+      },
+      {
+        id: 'l4f5',
+        label: 'Câu d)',
+        beforeText:
+          'd) Người ta bơm căng ruột bánh xe đạp để xe chạy êm hơn khi đi trên đường gồ ghề là ứng dụng tính chất không khí có thể bị',
+        afterText: '.',
+        acceptedAnswers: ['nén lại', 'nén', 'nen lai'],
+        displayAnswer: 'nén lại',
+      },
+    ],
+    hint: 'Gợi ý cơ bản: a) bóng phồng lại nhờ không khí tự "giãn ra"; b) khí "ô-xi" duy trì sự cháy, hết khí thì nến "tắt"; c) giọt nước đọng ngoài cốc đá chứng tỏ có "hơi nước"; d) không khí có thể bị "nén lại".',
+    explanation:
+      'Đáp án chính xác: a) giãn ra; b) ô-xi / tắt; c) hơi nước; d) nén lại.',
+  },
+  {
+    id: 'l4-q15',
+    lessonId: 'lesson-04',
+    level: 2,
+    order: 15,
+    type: 'matching',
+    prompt: 'Em hãy nối mỗi thí nghiệm ở Cột A với kết luận khoa học tương ứng ở Cột B:',
+    subtitle: 'Nối đúng 4 cặp thí nghiệm và kết luận khoa học',
+    points: 0.4,
+    matchingLeft: [
+      { id: '1', text: '1. Dùng ngón tay bịt đầu ống tiêm, ấn mạnh pit-tông xuống' },
+      { id: '2', text: '2. Thả ngón tay đang ấn pit-tông ống tiêm ra' },
+      { id: '3', text: '3. Dốc ngược chai rỗng nhúng vào chậu nước rồi nghiêng nhẹ miệng chai' },
+      { id: '4', text: '4. Mở rộng miệng túi nilon rồi kéo lướt nhanh qua không gian trong phòng' },
+    ],
+    matchingRight: [
+      { id: 'A', text: 'A. Không khí có thể tự giãn ra khi thôi tác dụng lực nén.' },
+      { id: 'B', text: 'B. Không khí có thể bị nén lại làm thể tích giảm đi.' },
+      { id: 'C', text: 'C. Túi nilon căng phồng chứng tỏ xung quanh ta chứa đầy không khí.' },
+      { id: 'D', text: 'D. Nước tràn vào chai đẩy bọt khí nổi lên, chứng tỏ trong chai rỗng có không khí.' },
+    ],
+    correctMatches: {
+      '1': ['B'],
+      '2': ['A'],
+      '3': ['D'],
+      '4': ['C'],
+    },
+    hint: 'Gợi ý: Ấn pit-tông là nén; thả tay là giãn ra; nghiêng chai rỗng trong nước có bọt khí; lướt túi nilon làm túi căng phồng.',
+    explanation:
+      'Ấn pit-tông chứng minh không khí bị nén; thả tay chứng minh không khí giãn ra; nghiêng chai thấy bọt khí chứng minh chai chứa không khí; kéo túi nilon căng phồng chứng tỏ không khí có ở xung quanh ta.',
+  },
+
+  // =========================================================================
+  // MỨC 3: VẬN DỤNG THỰC TIỄN (Câu 16 -> Câu 20 | Tổng: 3.0 điểm)
+  // =========================================================================
+  {
+    id: 'l4-q16',
+    lessonId: 'lesson-04',
+    level: 3,
+    order: 16,
+    type: 'multi_choice',
+    prompt:
+      'Để bảo vệ bầu không khí xung quanh trường học và gia đình luôn trong lành, hạn chế khói bụi và khí độc, học sinh chúng ta NÊN thực hiện những việc nào sau đây?',
+    subtitle: 'Chọn 3 đáp án đúng',
+    points: 0.6,
+    requiredSelectCount: 3,
+    options: [
+      {
+        id: 'A',
+        text: 'Tích cực trồng, chăm sóc và bảo vệ cây xanh trong khuôn viên trường học và đường làng, ngõ xóm.',
+      },
+      {
+        id: 'B',
+        text: 'Tập thói quen đi bộ hoặc đi xe đạp khi đi học quãng đường gần để giảm khí thải từ xe máy.',
+      },
+      { id: 'C', text: 'Gom lá cây khô và bao bì nilon đốt ngay bên cổng trường cho sạch rác.' },
+      {
+        id: 'D',
+        text: 'Bỏ rác đúng nơi quy định, nhắc nhở người thân không vứt rác và không đốt rác bừa bãi.',
+      },
+      {
+        id: 'E',
+        text: 'Đóng kín tất cả các cửa sổ suốt cả ngày và không bao giờ mở cửa cho không khí lưu thông.',
+      },
+    ],
+    correctOptionIds: ['A', 'B', 'D'],
+    hint: 'Gợi ý: Đốt nilon tạo khói độc hại, còn đóng kín cửa cả ngày làm phòng bí khí. Hãy chọn 3 hành động đẹp giúp bầu không khí xanh sạch!',
+    explanation:
+      'Trồng và chăm sóc cây xanh, đi bộ/đi xe đạp quãng đường gần và bỏ rác đúng nơi quy định, không đốt rác bừa bãi giúp bảo vệ bầu không khí trong lành.',
+  },
+  {
+    id: 'l4-q17',
+    lessonId: 'lesson-04',
+    level: 3,
+    order: 17,
+    type: 'multi_choice',
+    prompt:
+      "Trong đời sống và kĩ thuật, con người đã ứng dụng tính chất 'NÉN VÀ GIÃN CỦA KHÔNG KHÍ' vào những công việc và thiết bị hữu ích nào?",
+    subtitle: 'Chọn 3 đáp án đúng',
+    points: 0.4,
+    requiredSelectCount: 3,
+    options: [
+      {
+        id: 'A',
+        text: 'Bơm không khí nén vào lốp xe đạp, xe máy, ô tô giúp bánh xe căng tròn và giảm xóc khi di chuyển.',
+      },
+      {
+        id: 'B',
+        text: 'Nén không khí áp suất cao vào các bình dưỡng khí chuyên dụng cho thợ lặn, lính cứu hỏa hoặc bệnh nhân thở.',
+      },
+      {
+        id: 'C',
+        text: 'Bơm không khí vào phao bơi cứu sinh, đệm hơi, bóng nhảy giúp tạo độ đàn hồi và nổi trên mặt nước.',
+      },
+      { id: 'D', text: 'Đổ nước vào đầy bình để tưới rau trong vườn.' },
+      { id: 'E', text: 'Dùng thìa khuấy đường tan nhanh trong cốc nước chanh.' },
+    ],
+    correctOptionIds: ['A', 'B', 'C'],
+    hint: 'Gợi ý: Tưới rau và khuấy đường là ứng dụng tính chất của nước. Hãy chọn 3 ứng dụng dùng không khí nén và đàn hồi!',
+    explanation:
+      'Bơm lốp xe, nén khí vào bình dưỡng khí và bơm phao bơi/đệm hơi đều ứng dụng tính chất nén và giãn đàn hồi của không khí.',
+  },
+  {
+    id: 'l4-q18',
+    lessonId: 'lesson-04',
+    level: 3,
+    order: 18,
+    type: 'essay',
+    prompt: 'Khám phá tính chất nén và giãn của không khí qua thí nghiệm ống tiêm:',
+    subtitle: 'Câu hỏi tự luận vận dụng (1,0 điểm · gồm 2 ý a và b)',
+    points: 1.0,
+    essayParts: [
+      {
+        id: 'l4p18a',
+        label: 'Ý a (0,6 điểm)',
+        prompt:
+          'Khi ta dùng ngón tay bịt chặt đầu dưới của ống tiêm chứa không khí rồi lấy ngón tay kia ấn mạnh pit-tông xuống, pit-tông di chuyển như thế nào? Khi buông tay đang ấn pit-tông ra, điều gì sẽ xảy ra? Thí nghiệm này chứng minh được 2 tính chất vật lí đặc biệt nào của không khí?',
+        points: 0.6,
+        sampleAnswer:
+          'Khi bịt đầu ống và ấn mạnh, pit-tông di chuyển lún sâu xuống một đoạn. Khi buông tay, pit-tông bị không khí đẩy tự bật ngược trở lại vị trí cũ. Thí nghiệm chứng minh 2 tính chất vật lí: Không khí có thể bị nén lại (thể tích giảm) và có thể giãn ra (thể tích tăng).',
+        keywordGroups: [
+          ['lún xuống', 'di chuyển xuống', 'tụt xuống', 'đi xuống'],
+          ['bật ngược', 'trở lại', 'đẩy lên', 'về vị trí cũ'],
+          ['nén lại', 'nén', 'giãn ra'],
+        ],
+      },
+      {
+        id: 'l4p18b',
+        label: 'Ý b (0,4 điểm)',
+        prompt:
+          'Nếu ta hút đầy nước vào ống tiêm rồi cũng bịt chặt đầu ống và ấn mạnh pit-tông, ta có ấn pit-tông lún sâu xuống như khi chứa không khí được không? Vì sao?',
+        points: 0.4,
+        sampleAnswer:
+          'Không thể ấn lún pit-tông sâu như khi chứa không khí được. Vì nước ở thể lỏng rất khó bị nén (hầu như không thể bị nén lại như chất khí).',
+        keywordGroups: [
+          ['không', 'không thể', 'khó'],
+          ['nén', 'thể lỏng', 'không nén được', 'khó bị nén'],
+        ],
+      },
+    ],
+    hint: 'Gợi ý: Ý a mô tả pit-tông lún xuống rồi bật trở lại khi buông tay, chứng tỏ không khí có thể nén lại và giãn ra. Ý b nêu rõ nước hầu như không nén được nên không thể ấn lún sâu.',
+    explanation:
+      'Ý a: Pit-tông lún xuống khi ấn và bật trở lại khi buông tay, chứng tỏ không khí có thể bị nén lại và giãn ra. Ý b: Không thể ấn lún sâu khi chứa nước vì chất lỏng hầu như không bị nén.',
+  },
+  {
+    id: 'l4-q19',
+    lessonId: 'lesson-04',
+    level: 3,
+    order: 19,
+    type: 'essay',
+    prompt:
+      'Ứng dụng không khí trong đời sống và giải thích hiện tượng đọng nước (Tình huống: Hai bạn nhỏ đang dùng bơm tay bơm căng phao bơi và quả bóng trên sân trường):',
+    subtitle: 'Câu hỏi tự luận vận dụng (0,5 điểm · gồm 2 ý a và b)',
+    points: 0.5,
+    essayParts: [
+      {
+        id: 'l4p19a',
+        label: 'Ý a (0,25 điểm)',
+        prompt:
+          'Trong tình huống dùng bơm tay bơm căng phao bơi và quả bóng, em hãy chỉ ra 2 đồ vật được làm căng phồng nhờ không khí được bơm vào. Vì sao khi bơm vừa đủ hơi, quả bóng hay chiếc phao bơi lại có độ đàn hồi và nảy lên rất êm?',
+        points: 0.25,
+        sampleAnswer:
+          'Hai đồ vật là chiếc phao bơi cứu sinh và quả bóng. Quả bóng và phao bơi có độ nảy và đàn hồi êm là nhờ không khí bên trong bị nén lại khi va chạm rồi lập tức tự giãn ra đàn hồi về hình dáng ban đầu.',
+        keywordGroups: [
+          ['phao bơi', 'bóng', 'quả bóng'],
+          ['nén', 'giãn', 'đàn hồi'],
+        ],
+      },
+      {
+        id: 'l4p19b',
+        label: 'Ý b (0,25 điểm)',
+        prompt:
+          'Sau khi chơi đá bóng xong, bạn Nam lấy một que kem hoa quả và một cốc nước đá mát lạnh ra uống. Nam nhận thấy thành ngoài của cốc và que kem có rất nhiều giọt nước li ti đọng lại chảy ròng ròng. Nam thắc mắc không biết nước từ đâu chảy ra có phải cốc bị nứt thủng hay không. Dựa vào thành phần của không khí, em hãy giải thích rõ hiện tượng này cho Nam hiểu.',
+        points: 0.25,
+        sampleAnswer:
+          'Không phải cốc bị nứt thủng chảy nước ra, mà là do trong không khí xung quanh chúng ta luôn có chứa hơi nước. Hơi nước này khi gặp thành ngoài của cốc đá và que kem có nhiệt độ rất lạnh liền ngưng tụ lại thành những giọt nước lỏng đọng trên thành cốc.',
+        keywordGroups: [
+          ['không phải', 'không nứt', 'không thủng', 'hơi nước'],
+          ['ngưng tụ', 'lạnh', 'giọt nước'],
+        ],
+      },
+    ],
+    hint: 'Gợi ý: Ý a nêu đúng 2 đồ vật (phao bơi, quả bóng) và tính chất nén - giãn tạo đàn hồi. Ý b giải thích nhờ thành phần HƠI NƯỚC trong không khí gặp lạnh NGƯNG TỤ lại.',
+    explanation:
+      'Ý a: Phao bơi và quả bóng đàn hồi êm nhờ không khí bị nén rồi tự giãn ra. Ý b: Hơi nước trong không khí gặp thành cốc/que kem lạnh ngưng tụ thành giọt nước đọng bên ngoài, không phải cốc bị nứt.',
+  },
+  {
+    id: 'l4-q20',
+    lessonId: 'lesson-04',
+    level: 3,
+    order: 20,
+    type: 'essay',
+    prompt:
+      'Xử lí tình huống thực tế và rèn luyện ý thức bảo vệ bầu không khí (Tình huống: Bác hàng xóm gom lá cây khô lẫn túi nilon, vỏ chai nhựa đốt ngay sát cổng trường làm khói đen cuồn cuộn, mùi khét khiến học sinh cay mắt, khó thở):',
+    subtitle: 'Câu hỏi tự luận xử lí tình huống (0,5 điểm · gồm 2 ý a và b)',
+    points: 0.5,
+    essayParts: [
+      {
+        id: 'l4p20a',
+        label: 'Ý a (0,25 điểm)',
+        prompt:
+          'Nếu là Huy, em hãy giải thích cho bạn đi cùng hiểu việc đốt rác thải sinh hoạt và túi nilon ngoài trời gây tác hại nguy hiểm như thế nào đối với thành phần không khí và sức khỏe con người.',
+        points: 0.25,
+        sampleAnswer:
+          'Khi đốt túi nilon và rác thải nhựa sẽ sinh ra nhiều khí độc hại, khói đen và bụi mịn làm ô nhiễm nặng nề bầu không khí; con người hít phải sẽ gây cay mắt, ho, kích ứng đường hô hấp, nguy cơ viêm phế quản và các bệnh hiểm nghèo.',
+        keywordGroups: [
+          ['khí độc', 'khói', 'bụi', 'ô nhiễm'],
+          ['hô hấp', 'khó thở', 'cay mắt', 'ho', 'sức khỏe', 'bệnh'],
+        ],
+      },
+      {
+        id: 'l4p20b',
+        label: 'Ý b (0,25 điểm)',
+        prompt:
+          'Em hãy đề xuất 2 giải pháp xử lí đúng đắn, khoa học đối với rác hữu cơ (lá cây khô) và rác tái chế (túi nilon, chai nhựa) thay vì đem đốt tự do để giữ bầu không khí luôn trong lành.',
+        points: 0.25,
+        sampleAnswer:
+          '1) Thu gom lá cây khô đem ủ làm phân bón hữu cơ cho cây trồng trong vườn; 2) Thu gom rác thải nhựa, túi nilon, chai nhựa riêng để tái chế hoặc bỏ vào thùng rác đưa đến khu xử lí rác thải tập trung đạt chuẩn, tuyệt đối không tự ý đốt.',
+        keywordGroups: [
+          ['ủ', 'phân bón', 'hữu cơ', 'lá cây'],
+          ['tái chế', 'thu gom', 'thùng rác', 'xử lí rác', 'không đốt'],
+        ],
+      },
+    ],
+    hint: 'Gợi ý: Ý a nêu khí độc, bụi mịn gây ô nhiễm không khí và hại đường hô hấp. Ý b nêu 2 cách xử lý riêng cho lá cây khô (ủ phân hữu cơ) và nhựa/nilon (thu gom tái chế hoặc xử lý đúng nơi).',
+    explanation:
+      'Ý a: Đốt nhựa, nilon thải khí độc và bụi mịn gây ô nhiễm không khí và bệnh hô hấp. Ý b: Ủ lá cây làm phân hữu cơ; thu gom chai nhựa, nilon để tái chế hoặc đưa tới nơi xử lý rác tập trung.',
+  },
 ];

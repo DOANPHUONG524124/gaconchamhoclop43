@@ -208,6 +208,7 @@ test('DB cũ trên Redis tự đồng bộ câu hỏi Bài 3 mà không xóa h�
     assert.equal(db.teacherName, 'Cô Lan');
     assert.equal(db.questions.filter((q) => q.lessonId === 'lesson-01').length, 20);
     assert.equal(db.questions.filter((q) => q.lessonId === 'lesson-03').length, 20);
+    assert.equal(db.questions.filter((q) => q.lessonId === 'lesson-04').length, 20);
 
     const mine = await getStudentAttempts(db, 'stu-hs01');
     assert.equal(mine.length, 1, 'Bài làm cũ trong Redis list phải được giữ nguyên');

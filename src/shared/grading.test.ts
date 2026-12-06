@@ -193,3 +193,57 @@ test('Lesson 3 has 20 questions following Thông tư 27 10-point breakdown (3.5 
   assert.equal(q18Res.isCorrect, true);
   assert.equal(q18Res.earnedPoints, 1.0);
 });
+
+test('Lesson 4 has 20 questions following Thông tư 27 10-point breakdown (3.5 - 3.5 - 3.0)', () => {
+  const l4 = INITIAL_QUESTIONS.filter((q) => q.lessonId === 'lesson-04');
+  assert.equal(l4.length, 20);
+
+  const sumByLevel = (lvl: 1 | 2 | 3) =>
+    Math.round(
+      l4.filter((q) => q.level === lvl).reduce((acc, q) => acc + q.points, 0) * 100
+    ) / 100;
+
+  assert.equal(sumByLevel(1), 3.5);
+  assert.equal(sumByLevel(2), 3.5);
+  assert.equal(sumByLevel(3), 3.0);
+
+  const q6 = l4.find((q) => q.id === 'l4-q6')!;
+  const q6Res = evaluateQuestionAnswer(q6, {
+    type: 'fill_wordbank',
+    blankValues: {
+      l4b1: 'không màu',
+      l4b2: 'chỗ rỗng',
+      l4b3: 'nén lại',
+      l4b4: 'giãn ra',
+      l4b5: 'ni-tơ',
+      l4b6: 'ô-xi',
+    },
+  });
+  assert.equal(q6Res.isCorrect, true);
+  assert.equal(q6Res.earnedPoints, 0.6);
+
+  const q14 = l4.find((q) => q.id === 'l4-q14')!;
+  const q14Res = evaluateQuestionAnswer(q14, {
+    type: 'fill_free',
+    blankValues: {
+      l4f1: 'giãn ra',
+      l4f2: 'ô-xi',
+      l4f3: 'tắt',
+      l4f4: 'hơi nước',
+      l4f5: 'nén lại',
+    },
+  });
+  assert.equal(q14Res.isCorrect, true);
+  assert.equal(q14Res.earnedPoints, 0.4);
+
+  const q18 = l4.find((q) => q.id === 'l4-q18')!;
+  const q18Res = evaluateQuestionAnswer(q18, {
+    type: 'essay',
+    partResponses: {
+      l4p18a: 'Pit-tông lún xuống rồi bật ngược trở lại khi buông tay, chứng minh không khí có thể nén lại và giãn ra.',
+      l4p18b: 'Không thể ấn lún sâu được vì nước ở thể lỏng hầu như không nén được.',
+    },
+  });
+  assert.equal(q18Res.isCorrect, true);
+  assert.equal(q18Res.earnedPoints, 1.0);
+});
